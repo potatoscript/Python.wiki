@@ -4,3 +4,4 @@
 | [Installation](https://github.com/potatoscript/python/wiki/Installation) | Setup python development environment  |
 | [String](https://github.com/potatoscript/python/wiki/String) | `round()`, `abs()`, `len()`  |
 | [Arithmetic Operations](https://github.com/potatoscript/python/wiki/Arithmetic-Operations) | `import math` `math.ceil()`  |
+| [If statement](https://github.com/potatoscript/python/wiki/If-Statement) | let us make program with some condition |
