@@ -9,4 +9,5 @@
 | [Comparison Operators](https://github.com/potatoscript/python/wiki/Comparison-Operators)| `>` `<` '=='  `>=` `<=` `!=`|
 | [While Loops](https://github.com/potatoscript/python/wiki/While-Loops)| `while`|
 | [For Loops](https://github.com/potatoscript/python/wiki/For-Loops)| to iterate item |
+| [Nested Loops](https://github.com/potatoscript/python/wiki/Nested-Loops)| adding one loop insert another loop |
 | [Example](https://github.com/potatoscript/python/wiki/Example)| Project Example|
