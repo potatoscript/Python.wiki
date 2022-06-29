@@ -6,3 +6,4 @@
 | [Arithmetic Operations](https://github.com/potatoscript/python/wiki/Arithmetic-Operations) | `import math` `math.ceil()`  |
 | [If statement](https://github.com/potatoscript/python/wiki/If-Statement) | let us make program with some condition |
 | [Logical Operators](https://github.com/potatoscript/python/wiki/Logical-Operators)| multiple condition `and` `or` 'not' |
+| [Comparison Operators](https://github.com/potatoscript/python/wiki/Comparison-Operators)| `>` `<` '=='  `>=` `<=` `!=`|
