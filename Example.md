@@ -59,6 +59,21 @@ quit - to quit
     else:
         print("Sorry, I don't understand that!")
 ```
+- we could we `if not` to simplify our code
+```python
+    if command == "start":
+        if started:
+            print("Car is already started!")
+        else:
+            started = True
+            print("Car started...")
+    elif command == "stop":
+        if not started:
+            print("Car is already stopped!")
+        else:
+            started = False
+            print("Car stopped.")
+```
 
 
 
