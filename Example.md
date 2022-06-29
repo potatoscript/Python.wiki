@@ -30,12 +30,24 @@ else:
 - we can replace the `while command != "quit":` to `while True:` as long as we got the `break` statement
 ```python
 command = ""
-while command != "quit":
+started = False
+stopped = False
+while True:
     command = input("> ").lower()
     if command == "start":
-        print("Car started...")
+        if started:
+            print("Car is already started!")
+        else:
+            started = True
+            stopped = False
+            print("Car started...")
     elif command == "stop":
-        print("Car stopped.")
+        if stopped:
+            print("Car is already stopped!")
+        else:
+            stopped = True
+            started = False
+            print("Car stopped.")
     elif command == "help":
         print('''
 start - to start the car
