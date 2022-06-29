@@ -12,5 +12,5 @@ elif is_bad:  # elif = elseif
   print("they need to put down 20%")
 else:
   print("forget it")
-print(f"The down payment is {down_payment}")
+print(f"The down payment is ${down_payment}")
 ```
