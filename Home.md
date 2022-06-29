@@ -8,5 +8,5 @@
 | [Logical Operators](https://github.com/potatoscript/python/wiki/Logical-Operators)| multiple condition `and` `or` 'not' |
 | [Comparison Operators](https://github.com/potatoscript/python/wiki/Comparison-Operators)| `>` `<` '=='  `>=` `<=` `!=`|
 | [While Loops](https://github.com/potatoscript/python/wiki/While-Loops)| `while`|
-| [For Loops](https://github.com/potatoscript/python/wiki/For-Loops)| |
+| [For Loops](https://github.com/potatoscript/python/wiki/For-Loops)| to iterate item |
 | [Example](https://github.com/potatoscript/python/wiki/Example)| Project Example|
