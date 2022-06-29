@@ -24,3 +24,34 @@ else:
     converted = weight / 0.45
     print(f'You are {converted} pounds')
 ```
+
+3. Car Game
+- `command = input("> ").lower()` we use lower() at the input so that we no need to repeat the lower() at every command 
+- we can replace the `while command != "quit":` to `while True:` as long as we got the `break` statement
+```python
+command = ""
+while command != "quit":
+    command = input("> ").lower()
+    if command == "start":
+        print("Car started...")
+    elif command == "stop":
+        print("Car stopped.")
+    elif command == "help":
+        print('''
+start - to start the car
+stop - to stop the car
+quit - to quit
+        ''')
+    elif command == "quit":
+        break
+    else:
+        print("Sorry, I don't understand that!")
+```
+
+
+
+
+
+
+
+
