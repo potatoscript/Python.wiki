@@ -12,5 +12,5 @@
 | [Nested Loops](https://github.com/potatoscript/python/wiki/Nested-Loops)| adding one loop insert another loop |
 | [Lists](https://github.com/potatoscript/python/wiki/Lists)|  |
 | [List Methods](https://github.com/potatoscript/python/wiki/List-Methods)|  |
-| [Tuples](https://github.com/potatoscript/python/wiki/Tuples)|  |
+| [Tuples](https://github.com/potatoscript/python/wiki/Tuples)| similar with List but we cannot modifies them |
 | [Example](https://github.com/potatoscript/python/wiki/Example)| Project Example|
