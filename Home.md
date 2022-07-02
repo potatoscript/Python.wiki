@@ -13,4 +13,5 @@
 | [Lists](https://github.com/potatoscript/python/wiki/Lists)|  |
 | [List Methods](https://github.com/potatoscript/python/wiki/List-Methods)|  |
 | [Tuples](https://github.com/potatoscript/python/wiki/Tuples)| similar with List but we cannot modifies them |
+| [Unpacking](https://github.com/potatoscript/python/wiki/Unpacking)|  |
 | [Example](https://github.com/potatoscript/python/wiki/Example)| Project Example|
