@@ -14,6 +14,9 @@ print(customer.get("birthdate", "Jan 1 2022"))
 
 # We can update the value 
 customer["name"] = "Jakson"
+
+#we also can add new value
+customer["birthdate"] = "Nov 11 1999"
  ```
 
 
