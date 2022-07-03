@@ -16,4 +16,5 @@
 | [Unpacking](https://github.com/potatoscript/python/wiki/Unpacking)|  |
 | [Dictionaries](https://github.com/potatoscript/python/wiki/Dictionaries)| to store data in key values pair |
 | [Functions](https://github.com/potatoscript/python/wiki/Functions)| `def my_function:` |
+| [Exceptions](https://github.com/potatoscript/python/wiki/Exceptions)| `try: except ValueError` `try: except ZeroDivisionError` |
 | [Example](https://github.com/potatoscript/python/wiki/Example)| Project Example|
