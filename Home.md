@@ -19,6 +19,7 @@
 | [Exceptions](https://github.com/potatoscript/python/wiki/Exceptions)| `try: except ValueError` `try: except ZeroDivisionError` |
 | [Class](https://github.com/potatoscript/python/wiki/Class)| `class MyClass` |
 | [Inheritance](https://github.com/potatoscript/python/wiki/Inheritance)| `class Cat(InheritanceClass)` |
+| [Modules](https://github.com/potatoscript/python/wiki/Modules)| `Modules is a files with multiples functions` |
 | [Example](https://github.com/potatoscript/python/wiki/Example)| Project Example|
 
 
