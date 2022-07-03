@@ -18,4 +18,7 @@
 | [Functions](https://github.com/potatoscript/python/wiki/Functions)| `def my_function:` |
 | [Exceptions](https://github.com/potatoscript/python/wiki/Exceptions)| `try: except ValueError` `try: except ZeroDivisionError` |
 | [Class](https://github.com/potatoscript/python/wiki/Class)| `class MyClass` |
+| [Inheritance](https://github.com/potatoscript/python/wiki/Inheritance)| `class Cat(InheritanceClass)` |
 | [Example](https://github.com/potatoscript/python/wiki/Example)| Project Example|
+
+
