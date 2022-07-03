@@ -21,6 +21,7 @@
 | [Inheritance](https://github.com/potatoscript/python/wiki/Inheritance)| `class Cat(InheritanceClass)` |
 | [Modules](https://github.com/potatoscript/python/wiki/Modules)| `Modules is a files with multiples functions` |
 | [Packages](https://github.com/potatoscript/python/wiki/Packages)| `another way to organize our code` `package is a container for multiple modules` `__init__.py`|
+| [python 3 module index](https://docs.python.org/3/py-modindex.html)| All the modules that build into python|
 | [Example](https://github.com/potatoscript/python/wiki/Example)| Project Example|
 
 
