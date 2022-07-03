@@ -34,8 +34,19 @@ output = ""
 for ch in phone:
   output += digits_mapping.get(ch, "!") + " "
 print(output)
+```
+# we use split to separate the word
+```python
+message = input(">")
+words = message.split(' ')
+emojis = {
+  ":)": "happy",
+  ":(": "sad"
+}
+output = ""
+for word in words:
+  output += emojis.get(word, word) + " "
 
 ```
-
 
 
