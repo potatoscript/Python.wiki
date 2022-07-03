@@ -18,7 +18,24 @@ customer["name"] = "Jakson"
 #we also can add new value
 customer["birthdate"] = "Nov 11 1999"
  ```
+```python
+phone = input("Phone: ")
+digits_mapping = {
+  "1": "One",
+  "2": "Two",
+  "2": "Two",
+  "3": "Three",
+  "4": "Four",
+  "5": "Five",
+  "6": "Six",
+  "7": "Seven"
+}
+output = ""
+for ch in phone:
+  output += digits_mapping.get(ch, "!") + ""
+print(output)
 
+```
 
 
 
