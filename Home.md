@@ -17,4 +17,5 @@
 | [Dictionaries](https://github.com/potatoscript/python/wiki/Dictionaries)| to store data in key values pair |
 | [Functions](https://github.com/potatoscript/python/wiki/Functions)| `def my_function:` |
 | [Exceptions](https://github.com/potatoscript/python/wiki/Exceptions)| `try: except ValueError` `try: except ZeroDivisionError` |
+| [Class](https://github.com/potatoscript/python/wiki/Class)| `class MyClass` |
 | [Example](https://github.com/potatoscript/python/wiki/Example)| Project Example|
