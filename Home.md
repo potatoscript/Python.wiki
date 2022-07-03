@@ -14,5 +14,5 @@
 | [List Methods](https://github.com/potatoscript/python/wiki/List-Methods)|  |
 | [Tuples](https://github.com/potatoscript/python/wiki/Tuples)| similar with List but we cannot modifies them |
 | [Unpacking](https://github.com/potatoscript/python/wiki/Unpacking)|  |
-| [Dictionaries](https://github.com/potatoscript/python/wiki/Dictionaries)|  |
+| [Dictionaries](https://github.com/potatoscript/python/wiki/Dictionaries)| to store data in key values pair |
 | [Example](https://github.com/potatoscript/python/wiki/Example)| Project Example|
