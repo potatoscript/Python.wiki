@@ -75,8 +75,34 @@ quit - to quit
             print("Car stopped.")
 ```
 
-4. 
+4. Random from the python modules
+```python
+import random
 
+for i in range(3):
+    print(random.random())
+    print(random.randint(10, 30))
+```
+```python
+import random
+
+members = ['John', 'Sary', 'Mary', 'Bob', 'Bruce']
+leader = random.choice(members)
+print(leader)
+```
+```python
+import random
+
+class Dice:
+    def roll(self):
+        first = random.randint(1, 6)
+        second = random.randint(1, 6)
+        return first, second
+
+
+dice = Dice()
+print(dice.roll())
+```
 
 
 
