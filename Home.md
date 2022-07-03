@@ -23,6 +23,7 @@
 | [Packages](https://github.com/potatoscript/python/wiki/Packages)| `another way to organize our code` `package is a container for multiple modules` `__init__.py`|
 | [python 3 module index](https://docs.python.org/3/py-modindex.html)| All the modules that build into python|
 | [Files and Directories](https://github.com/potatoscript/python/wiki/Files-Directories)| build in module `pathlib` https://docs.python.org/3/library/pathlib.html?highlight=pathlib|
+| [Pypi and Pip](https://github.com/potatoscript/python/wiki/Pypi-Pip)| |
 | [Example](https://github.com/potatoscript/python/wiki/Example)| Project Example|
 
 
