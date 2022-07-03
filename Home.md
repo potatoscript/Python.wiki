@@ -20,6 +20,7 @@
 | [Class](https://github.com/potatoscript/python/wiki/Class)| `class MyClass` |
 | [Inheritance](https://github.com/potatoscript/python/wiki/Inheritance)| `class Cat(InheritanceClass)` |
 | [Modules](https://github.com/potatoscript/python/wiki/Modules)| `Modules is a files with multiples functions` |
+| [Packages](https://github.com/potatoscript/python/wiki/Packages)| `another way to organize our code` `package is a container for multiple modules` `__init__.py`|
 | [Example](https://github.com/potatoscript/python/wiki/Example)| Project Example|
 
 
