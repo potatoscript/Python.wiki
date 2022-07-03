@@ -1,0 +1,2 @@
+- search with the keyword in https://pypi.org for example `openpyxl` the package that work with excel spreadsheet
+- click on the link and install it will the command line `pip install openpyxl` at your window terminal
