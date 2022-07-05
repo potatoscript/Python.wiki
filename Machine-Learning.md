@@ -16,6 +16,13 @@
 - Tools
  1. `Jupyter` - ideal code editor for machine learning project. It is easy for you to inspect the code
  2. To install `Jupyter` we use a platform called `anaconda` at https://anaconda.com/download/#macos
+    Installing `anaconda` will auto included the `Jupyter` and other popular libraries like `Numpy` `Pandas` and so on into your machine
+ 3. Run the Jupyter in the anaconda terminal : `jupyter notebook` this will start the `notebook server` in your machine
 
+- Your first project in Machine Learning
+  `Files`->`New`->`Python 3`
+```python
+
+```
 
 
