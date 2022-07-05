@@ -25,6 +25,7 @@
 | [Files and Directories](https://github.com/potatoscript/python/wiki/Files-Directories)| build in module `pathlib` https://docs.python.org/3/library/pathlib.html?highlight=pathlib|
 | [Pypi and Pip](https://github.com/potatoscript/python/wiki/Pypi-Pip)| https://pypi.org `show you how to install package from here` |
 | [Excel](https://github.com/potatoscript/python/wiki/Excel)| Handling excel file |
+| [Machine Learning](https://github.com/potatoscript/python/wiki/Machine-Learning)| `self-driving car` `Robotics` `Language Processing` |
 | [Example](https://github.com/potatoscript/python/wiki/Example)| Project Example|
 
 
