@@ -44,6 +44,7 @@
    - to delete the cell press `d``d` in the command mode
    - to add cell press `b` or `a` in the command mode
    - to see the description of the method hover your mouse to the method and press `Shift`+`Tab`
+   - to run your code press `Ctrl`+`Enter`
  - In Jupyter you can run one cell or all the cell
 
 - Machine Learning Project - as the model to make prediction 
@@ -81,11 +82,37 @@ predictions
      - we have to split our model into 2 section one for training one for testing
 ```python
 from sklearn.model_selection import train_test_split
+from  sklearn.metrics import accuracy_score
+
 music_data = pd.read_csv('music.csv')
 X = music_data.drop(columns=['Genre'])
 y = music_data['Genre']
-train_test_split(X,y, test_size=0.2) #mean we allocated 20% of our data for testing
+#next we can unpackage the following tuple into 4 variables
+X_train, X_test, y_train, y_test = train_test_split(X,y, test_size=0.2) #mean we allocated 20% of our data for testing
 
+model = DecisionTreeClassifier()
+model.fit(X_train, y_train)
+predictions = model.predict(X_test)
+#to calculate the accuracy we need to use `from  sklearn.metrics import accuracy_score`
+```
+      - the following output 0.3333 mean the accuracy of the dataset is about 30%
+```python
+import pandas as pd
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import train_test_split
+from  sklearn.metrics import accuracy_score
+
+music_data = pd.read_csv('music.csv')
+X = music_data.drop(columns=['Genre'])
+y = music_data['Genre']
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+model = DecisionTreeClassifier()
+model.fit(X_train, y_train)
+predictions = model.predict(X_test)
+
+score = accuracy_score(y_test, predictions)
+score
 ```
 
 
