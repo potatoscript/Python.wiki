@@ -21,8 +21,41 @@
 
 - Your first project in Machine Learning
   `Files`->`New`->`Python 3`
+  - Importing a Data Set
+  - Download a data set from https://www.kaggle.com in `csv` format example video game sales `vgsales.csv`
+  - Next from the Jupyter read the `vgsales.csv` file 
 ```python
-
+  import pandas as pd
+  df = pd.read_csv('vgsales.csv')
+  df
 ```
+ - use the command `.shape` to check the table size
+```python
+  df.shape # will output (16598, 11) mean 16598 data with 11 columns
+```
+ - use `describe()` to get the overview of the data statistic
+```python
+  df.describe()
+```
+ - `df.values` will return 2 dimensional arrays
+ - Shortcut in Jupyter - press `Esc` key to turn the mode into command mode in blue and press the `h` key
+   to show the list of the shortcut key
+   - to comment the code press `Ctrl`+`/` and press the same command again to remove the comment
+   - to delete the cell press `d``d` in the command mode
+   - to add cell press `b` or `a` in the command mode
+ - In Jupyter you can run one cell or all the cell
+ 
+
+
+
+
+
+
+
+
+
+
+
+
 
 
