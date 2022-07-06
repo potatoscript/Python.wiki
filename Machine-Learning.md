@@ -11,7 +11,7 @@
  1. `Numpy`        - provide the multiple dimension of array
  2. `Pandas`       - data analysis library called dat-frame it is two dimensional array same as excel spreadsheet
  3. `MatPlotLib`   - two dimensional plotting library to create graph 
- 4. `Scikit-Learn` - provide conceptional library like processing tree 
+ 4. `Scikit-Learn` - provide conceptional library like desicion tree 
 
 - Tools
  1. `Jupyter` - ideal code editor for machine learning project. It is easy for you to inspect the code
@@ -43,8 +43,55 @@
    - to comment the code press `Ctrl`+`/` and press the same command again to remove the comment
    - to delete the cell press `d``d` in the command mode
    - to add cell press `b` or `a` in the command mode
+   - to see the description of the method hover your mouse to the method and press `Shift`+`Tab`
  - In Jupyter you can run one cell or all the cell
- 
+
+- Machine Learning Project - as the model to make prediction 
+ 1. Import the Data
+   - download the data from http://bit.ly/music-csv
+   - read the csv
+     ```python
+        import pandas as pd
+        music_data = pd.read_csv('music.csv')
+        music_data
+     ``` 
+  2. Prepare our data
+```python
+import pandas as pd
+music_data = pd.read_csv('vgsales.csv')
+X = music_data.drop(columns=['Genre'])
+y = music_data['Genre']
+```  
+  3. Learning and Predicting
+     - we going to use an algorithm called `decision tree`
+```python
+import pandas as pd
+from sklearn.tree import DecisionTreeClassifier
+
+music_data = pd.read_csv('music.csv')
+X = music_data.drop(columns=['Genre'])
+y = music_data['Genre']
+
+model = DecisionTreeClassifier()
+model.fit(X, y)
+predictions = model.predict([[20, 1], [22, 0]])
+predictions
+```
+  4. Calculating the Accuracy
+     - we have to split our model into 2 section one for training one for testing
+```python
+from sklearn.model_selection import train_test_split
+music_data = pd.read_csv('music.csv')
+X = music_data.drop(columns=['Genre'])
+y = music_data['Genre']
+train_test_split(X,y, test_size=0.2) #mean we allocated 20% of our data for testing
+
+```
+
+
+
+
+
 
 
 
