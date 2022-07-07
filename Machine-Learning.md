@@ -41,6 +41,7 @@
  - Shortcut in Jupyter - press `Esc` key to turn the mode into command mode in blue and press the `h` key
    to show the list of the shortcut key
    - to comment the code press `Ctrl`+`/` and press the same command again to remove the comment
+     we can use the same command to comment up multiple line of the code
    - to delete the cell press `d``d` in the command mode
    - to add cell press `b` or `a` in the command mode
    - to see the description of the method hover your mouse to the method and press `Shift`+`Tab`
@@ -88,7 +89,7 @@ music_data = pd.read_csv('music.csv')
 X = music_data.drop(columns=['Genre'])
 y = music_data['Genre']
 #next we can unpackage the following tuple into 4 variables
-X_train, X_test, y_train, y_test = train_test_split(X,y, test_size=0.2) #mean we allocated 20% of our data for testing
+X_train, X_test, y_train, y_test = train_test_split(X,y, test_size=0.2) #mean we allocated 20% of our data for testing and 80% for training
 
 model = DecisionTreeClassifier()
 model.fit(X_train, y_train)
@@ -96,6 +97,7 @@ predictions = model.predict(X_test)
 #to calculate the accuracy we need to use `from  sklearn.metrics import accuracy_score`
 ```
       - the following output 0.3333 mean the accuracy of the dataset is about 30%
+        low accuracy mean we don't have enough data to train
 ```python
 import pandas as pd
 from sklearn.tree import DecisionTreeClassifier
@@ -114,10 +116,62 @@ predictions = model.predict(X_test)
 score = accuracy_score(y_test, predictions)
 score
 ```
+  5. Persisting Models
+     - we train the data and save it to a file and next time we can reuse it for prediction so we don't need to retrain it  
+     - we use `from sklearn.externals import joblib` which dump our training data into a file for future use
+```python
+import pandas as pd
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.externals import joblib
 
+music_data = pd.read_csv('music.csv')
+X = music_data.drop(columns={'genre'})
+y = music_data['genre']
 
+model = DecisionTreeClassifier()
+model.fit(x, y)
 
+joblib.dump(model, 'music-recommender.joblib') #save the model into a file called `music-recommender.joblib` 
 
+# predictions = model.predict([[21, 1]]) we comment out this line because we don't want to make predictions we just want to store the model
+```
+     - to load your joblib file to do predictions
+```python
+import pandas as pd
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.externals import joblib
+
+model = joblib.load('music-recommender.joblib') 
+
+predictions = model.predict([[21, 1]])
+```
+  6. Visualizing a Decision Tree
+     - to export our model in the visual format
+```python
+import pandas ass pd
+from sklearn.tree import DecisionTreeClassifier
+from sklearn import tree #this let us export our model into graphical method
+
+music_data = pd.read_csv('music.csv')
+X = music_data.drop(columns=['genre'])
+y = music_data['genre']
+
+model = DecisionTreeClassifier()
+model.fit(X, y)
+
+tree.export_graphviz(model, out_file='music-recommender.dot', 
+                     feature_names=['age', 'gender'],
+                     class_names=sorted(y.unique()),  #y.unique will unique the data y without repeating the data
+                     label='all',
+                     rounded=True,
+                     filled=True)  
+``` 
+      - next press `Ctrl`+`Enter` to run the code above and it will create the file called `music-recommender.dot` for you
+      - to open the file you drag and drop the file into your VS code window
+      - to visualize the data in a graph you need to install extension in the VS code
+         - type `dot` and select `Graphviz(dot)language support for Visual Studio Code` 
+         - after install the extension select the `...` on your top right side and select `Open Preview to the Side`
+           and a `binary tree will builded for you` 
 
 
 
