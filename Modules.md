@@ -43,8 +43,26 @@ print(max(numbers))
 
 ```
 
+- Create a file called `useful_tools.py`
+```python
+import random
 
+feet_in_mile = 5280
+meters_in_kilometers = 1000
+beatles = ["John Lennon"m "Paul McCartney", "George Harrison", "Ringo Star"]
 
+def get_file_ext(filename):
+   return filename[filename.index(".") + 1:]
+
+def roll_dice(num):
+   return random.randint(1, num)
+```
+- use the `useful_tools.py` file as module
+```python
+import useful_tools
+
+print(useful_tools.roll_dice(10))
+``` 
 
 
 
