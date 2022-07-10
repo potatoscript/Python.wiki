@@ -82,10 +82,39 @@ class Product(models.Model):
 8. Migrations 
    - Use the models to create database table to storing product
    - go to browser and search for `db browser for sqlite` https://sqlitebrowser.org/
+     install the sqlite into our machine
    - and drag and drop our database file `db.sqlite3` from our pyCharm
+   - next go to our project folder and open `setting.py` and look for `INSTALLED_APPS`
+     and include our `ProductsCongfig` path into it. To let django know where is our app
+```python
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'products.apps.ProductsConfig'
+]
+```
+   - to auto create the table with the column fields as in our model type the following in the terminal
+     `python manage.py makemigrations`
+   - to generate our db table run the following in the terminal
+     django will look for the pending migration
+     `python manage.py migrate`
 
+9. Admin
+  - django by default come with the administration panel 
+  - let create a super user -> in the terminal `python manage.py createsuperuser`
+  - it can let you manage your user just one line code as above and it also can let you manage your products
+    - open the admin.py and type the following -> it tell django to register our Product into the admin
+```python
+from django.contrib import admin
+from .models import Product
 
-
+admin.site.register(Product)
+```
+![image](https://user-images.githubusercontent.com/55839355/178127999-346dbd4f-93ee-42b0-b7cc-a496349ac891.png)
 
 
 
