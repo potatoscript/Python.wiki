@@ -4,7 +4,9 @@ In the Settings/Preferences dialog ( Ctrl+Alt+S ), go to Editor | General (Mouse
 ```
 
 1. Installing `django`
-   - open your project terminal in the `pyCharm` and type `pip install django==2.1` where 2.1 is the version number
+   - open your project terminal in the `pyCharm` and type `pip install django==2.1.5` where 2.1 is the version number
+   - If you are in Windows and the error mentions something like: `... Connection aborted.', PermissionError ...`
+     Make sure you open the CMD with "Run as Administrator"
 
 2. Create your project with django
    - in the terminal type `django-admin startproject yourProjectName .` this period tell that your project was in current folder
