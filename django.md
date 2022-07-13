@@ -67,6 +67,20 @@ urlpatterns = [
     path('new', views.new)
 ]
 ```
+- another way of mapping the url is just using one urls.py file as below
+```python
+from django.contrib import admin
+from django.urls import path
+from products.views import index, new, about
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', index, name = 'index'),
+    path('new/', new),
+    path('about/', about),
+]
+```
+
 7. Models
   - in the app models.py create a new class called `Product`
   - we need to inherit all the models module into the class
