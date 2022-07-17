@@ -14,8 +14,10 @@ https://www.codingforentrepreneurs.com/guides/install-python-on-windows/
 | ■ [Create your View](#Create-View)||
 | ■ [URL Mapping](#URL-Mapping)||
 | ■ [Model](#Model)||
-| ■ [Migrations](#Migrations)||
-| ■ [Admin](#Admin)||
+| ■ [Migrations](#Migrations)| you can reset the database by deleting all the files in the migration and the |
+| ■ [Admin](#Admin)| register your app model in the admin.py|
+| ■ [Python Shell](#Python-Shell)| Use python shell to register product|
+| ■ [](#)| |
 
 [home](#home)
 ### Installing
@@ -100,6 +102,31 @@ urlpatterns = [
     path('about/', about),
 ]
 ```
+- the following is not a good practice
+```python
+from django.contrib import admin
+from django.urls import path
+
+from pages import views
+
+urlpatterns = [
+    path('', views.home_view, name='home'),
+    path('admin/', admin.site.urls),
+]
+```
+- you should change the above to the following
+```python
+from django.contrib import admin
+from django.urls import path
+
+from pages.views import home_views, contact_view
+
+urlpatterns = [
+    path('', home_view, name='home'),
+    path('contact/', contact_view, name='contact'),
+    path('admin/', admin.site.urls),
+]
+```
 
 [home](#home)
 ### Model
@@ -114,7 +141,19 @@ class Product(models.Model):
     price = models.FloatField()
     stock = models.IntegerField()
     image = models.CharField(max_length=2083) #2083 is the max standard length in the input field
+
+class Product2(models.Model):
+    title       = models.CharField(max_length=120)
+    description = models.TextField(blank=True, null=True)
+    price       = models.DecimalField(decimal_places=2, max_degits=10000)
+    summary     = models.TextField(default='this is cool') #summary     = models.TextField(blank=True, null=False)
+    featured    = models.BooleanField() # null=True, default= True
 ```
+- after you add some data into the database without the `featured` field and you try to run the `makemigrations` it will give you error
+  
+![image](https://user-images.githubusercontent.com/55839355/179388213-8e8e52dd-6c2c-4b0c-b3f9-b32dc1bfec30.png)
+select 1 and then type True
+
 
 [home](#home)
 ### Migrations 
@@ -155,6 +194,12 @@ admin.site.register(Product)
 ```
 ![image](https://user-images.githubusercontent.com/55839355/178127999-346dbd4f-93ee-42b0-b7cc-a496349ac891.png)
 
+[home](#home)
+#### Python-Shell
+- at the root of your project type `python manage.py shell` 
+- at the shell type `>>>from products.models import Product`
+- `>>>Product.objects.all()` to list out the queryset which is default in the django command
+- to create new item in the products type `>>>Product.objects.create(title='New product 2', description='anotther one', price='200', summary='anything you like ')`
 
 
 
