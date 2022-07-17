@@ -8,13 +8,20 @@ In the Settings/Preferences dialog ( Ctrl+Alt+S ), go to Editor | General (Mouse
    - If you are in Windows and the error mentions something like: `... Connection aborted.', PermissionError ...`
      Make sure you open the CMD with "Run as Administrator"
 
-2. Create your project with django
+2. Create virtual environment
+   - type `pwd` to see your location
+   - to create virtual env type `python -m venv potatoscript` - potatoscript is your env name
+   - to activate the virtual env type `.\potatoscript\Scripts\activate` 
+   - Deactivate and reactivate To deactivate, just type: `(potatoscript) deactivate`
+     To reactivate type: `.\potatoscript\Scripts\activate`
+
+3. Create your project with django
    - in the terminal type `django-admin startproject yourProjectName .` this period tell that your project was in current folder
    
-3. To run your project type `python manage.py runserver`
+4. To run your project type `python manage.py runserver`
    - `manage.py` is the module to manage django project
 
-4. Create `app` in your project (use multiple apps to control your project)
+5. Create `app` in your project (use multiple apps to control your project)
    - each `app` is actually the python's `package`
    - type `python manage.py startapp appname` 
    - python will create a package folder called `appname` for you and you can reuse it in your project or
@@ -22,7 +29,7 @@ In the Settings/Preferences dialog ( Ctrl+Alt+S ), go to Editor | General (Mouse
    - your will have a file called `admin.py` it is your login logout panel administrator CRUD
    - `apps.py` is your project configuration file
    
-5. Create your View
+6. Create your View
    - open our `views.py` module
    - create a function with the `http request parameter` as below
      ```python
@@ -33,7 +40,7 @@ In the Settings/Preferences dialog ( Ctrl+Alt+S ), go to Editor | General (Mouse
        return HttpResponse('Hello World')
      ```
 
-6. URL Mapping
+7. URL Mapping
    - to tell dJango that when user call /products -> index we need to Map the URL(Uniform Resource Locator -> Address)
    - go to our project app and create a python file called `urls` you must name it `urls` as requested by django
      ```python
@@ -81,7 +88,7 @@ urlpatterns = [
 ]
 ```
 
-7. Models
+8. Models
   - in the app models.py create a new class called `Product`
   - we need to inherit all the models module into the class
   - this models.Model contain all the behavior we want to CRUD it to database
@@ -95,7 +102,7 @@ class Product(models.Model):
     image = models.CharField(max_length=2083) #2083 is the max standard length in the input field
 ```
 
-8. Migrations 
+9. Migrations 
    - Use the models to create database table to storing product
    - go to browser and search for `db browser for sqlite` https://sqlitebrowser.org/
      install the sqlite into our machine
@@ -119,7 +126,7 @@ INSTALLED_APPS = [
      django will look for the pending migration
      `python manage.py migrate`
 
-9. Admin
+10. Admin
   - django by default come with the administration panel 
   - let create a super user -> in the terminal `python manage.py createsuperuser`
   - it can let you manage your user just one line code as above and it also can let you manage your products
