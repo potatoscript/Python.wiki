@@ -2,34 +2,46 @@ Tip: to enlarge your pyCharm editor
 ```
 In the Settings/Preferences dialog ( Ctrl+Alt+S ), go to Editor | General (Mouse Control section). Select the Change font size with Ctrl+Mouse Wheel in option. Return to the editor, press and hold Ctrl , and using the mouse wheel, adjust the font size.
 ```
+### home
+https://www.codingforentrepreneurs.com/guides/install-python-on-windows/
+|||
+|---|---|
+| ■ [Installing django](#Installing)| `pip install django==2.1.5`|
+| ■ [Create Virtual environment](#Create-Virtual-Environment)| `python -m venv myenvname`|
+| ■ Create django project |`django-admin startproject yourProjectName .` where the period tell that your project was in current folder|
+| ■ Run project| `python manage.py runserver` where `manage.py` is the module to manage django project|
+| ■ [Create `app` in your project](#Create-App)| use multiple apps to control your project|
+| ■ [Create your View](#Create-View)||
+| ■ [URL Mapping](#URL-Mapping)||
+| ■ [Model](#Model)||
+| ■ [Migrations](#Migrations)||
+| ■ [Admin](#Admin)||
 
-1. Installing `django`
+[home](#home)
+### Installing
    - open your project terminal in the `pyCharm` and type `pip install django==2.1.5` where 2.1 is the version number
    - If you are in Windows and the error mentions something like: `... Connection aborted.', PermissionError ...`
      Make sure you open the CMD with "Run as Administrator"
 
-2. Create virtual environment
-   - type `pwd` to see your location
+[home](#home)
+### Create-Virtual-Environment
+   - type `pwd` to see your location\
    - to create virtual env type `python -m venv potatoscript` - potatoscript is your env name
    - to activate the virtual env type `.\potatoscript\Scripts\activate` 
    - Deactivate and reactivate To deactivate, just type: `(potatoscript) deactivate`
      To reactivate type: `.\potatoscript\Scripts\activate`
 
-3. Create your project with django
-   - in the terminal type `django-admin startproject yourProjectName .` this period tell that your project was in current folder
-   
-4. To run your project type `python manage.py runserver`
-   - `manage.py` is the module to manage django project
-
-5. Create `app` in your project (use multiple apps to control your project)
+[home](#home)
+### Create-App
    - each `app` is actually the python's `package`
    - type `python manage.py startapp appname` 
    - python will create a package folder called `appname` for you and you can reuse it in your project or
      you can public it in the `pip api` for other people to use it
    - your will have a file called `admin.py` it is your login logout panel administrator CRUD
    - `apps.py` is your project configuration file
-   
-6. Create your View
+
+[home](#home)   
+### Create-View
    - open our `views.py` module
    - create a function with the `http request parameter` as below
      ```python
@@ -40,7 +52,8 @@ In the Settings/Preferences dialog ( Ctrl+Alt+S ), go to Editor | General (Mouse
        return HttpResponse('Hello World')
      ```
 
-7. URL Mapping
+[home](#home)
+### URL-Mapping
    - to tell dJango that when user call /products -> index we need to Map the URL(Uniform Resource Locator -> Address)
    - go to our project app and create a python file called `urls` you must name it `urls` as requested by django
      ```python
@@ -88,7 +101,8 @@ urlpatterns = [
 ]
 ```
 
-8. Models
+[home](#home)
+### Model
   - in the app models.py create a new class called `Product`
   - we need to inherit all the models module into the class
   - this models.Model contain all the behavior we want to CRUD it to database
@@ -102,7 +116,8 @@ class Product(models.Model):
     image = models.CharField(max_length=2083) #2083 is the max standard length in the input field
 ```
 
-9. Migrations 
+[home](#home)
+### Migrations 
    - Use the models to create database table to storing product
    - go to browser and search for `db browser for sqlite` https://sqlitebrowser.org/
      install the sqlite into our machine
@@ -126,7 +141,8 @@ INSTALLED_APPS = [
      django will look for the pending migration
      `python manage.py migrate`
 
-10. Admin
+[home](#home)
+### Admin
   - django by default come with the administration panel 
   - let create a super user -> in the terminal `python manage.py createsuperuser`
   - it can let you manage your user just one line code as above and it also can let you manage your products
