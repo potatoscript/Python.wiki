@@ -206,7 +206,7 @@ admin.site.register(Product)
 - to create new item in the products type `>>>Product.objects.create(title='New product 2', description='anotther one', price='200', summary='anything you like ')`
 
 [home](#home)
-#### Template
+#### Templates
 - Create a folder called `Templates` and register it in the `Settings.py`
 ```python
 TEMPLATES = [
