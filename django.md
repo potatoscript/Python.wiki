@@ -1,6 +1,10 @@
 Tip: to enlarge your pyCharm editor 
 ```
-In the Settings/Preferences dialog ( Ctrl+Alt+S ), go to Editor | General (Mouse Control section). Select the Change font size with Ctrl+Mouse Wheel in option. Return to the editor, press and hold Ctrl , and using the mouse wheel, adjust the font size.
+In the Settings/Preferences dialog ( Ctrl+Alt+S ), 
+go to Editor | General (Mouse Control section). 
+Select the Change font size with Ctrl+Mouse Wheel in option. 
+Return to the editor, press and hold Ctrl , 
+and using the mouse wheel, adjust the font size.
 ```
 ### home
 https://www.codingforentrepreneurs.com/guides/install-python-on-windows/
@@ -17,7 +21,7 @@ https://www.codingforentrepreneurs.com/guides/install-python-on-windows/
 | ■ [Migrations](#Migrations)| you can reset the database by deleting all the files in the migration and the |
 | ■ [Admin](#Admin)| register your app model in the admin.py|
 | ■ [Python Shell](#Python-Shell)| Use python shell to register product|
-| ■ [](#)| |
+| ■ [Templates](#Templates)|`{% block content%}{% endblock %}` |
 
 [home](#home)
 ### Installing
@@ -200,6 +204,55 @@ admin.site.register(Product)
 - at the shell type `>>>from products.models import Product`
 - `>>>Product.objects.all()` to list out the queryset which is default in the django command
 - to create new item in the products type `>>>Product.objects.create(title='New product 2', description='anotther one', price='200', summary='anything you like ')`
+
+[home](#home)
+#### Template
+- Create a folder called `Templates` and register it in the `Settings.py`
+```python
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [os.path.join(BASE_DIR, "templates")],
+        ...
+    },
+]
+```
+- Create a `base.html`
+```python
+...
+    <body>
+        {% block content %}
+        share content
+        {% endblock%}
+        <p style="color:blue;font-size:12px">copyright by LIM 2022</p>
+    </body>
+...
+```
+- Create the views page like `home.html`, `contact.html`, `about.html` and extend them to `base.html`
+```python
+{% extends 'base.html' %}
+{% block content %}
+<h1>This is homepage</h1>
+{% endblock %}
+```
+- setting in the `urls.py`
+```python
+from django.contrib import admin
+from django.urls import path
+
+from pages.views import home_view, contact_view, about_view
+
+urlpatterns = [
+    path('', home_view, name='home_view'),
+    path('contact/', contact_view),
+    path('about/', about_view),
+    path('admin/', admin.site.urls),
+]
+```
+
+
+
+
 
 
 
