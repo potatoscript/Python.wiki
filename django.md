@@ -23,6 +23,7 @@ https://www.codingforentrepreneurs.com/guides/install-python-on-windows/
 | ■ [Python Shell](#Python-Shell)| Use python shell to register product|
 | ■ [Templates](#Templates)|`{% block content%}{% endblock %}` https://docs.djangoproject.com/en/4.0/ref/templates/builtins/|
 | ■ [Form Create](#Form-Create)| `Product.objects.get(id=1)` Create DB data |
+| ■ [Raw HTML Form](#Raw-HTML-Form)| create your own input field without `{{ form.as_p }}`  |
 
 [home](#home)
 ### Installing
@@ -341,7 +342,7 @@ def product_create_view(request):
 
 {% block content %}
 <form method="POST"> {% csrf_token %} # the csrf_token was for security of POST
-    {{ form.as_p }}
+    {{ form.as_p }} # this will generate the input fields base on the model for you automatically
     <input type='submit' value="Save" />
 </form>
 {% endblock %}
@@ -359,3 +360,37 @@ urlpatterns = [
     path('admin/', admin.site.urls),
 ]
 ```
+
+[home](#home)
+#### Raw-HTML-Form
+- product_create.html
+```python
+{% extends "base.html" %}
+
+{% block content %}
+<form action='.' method="POST"> {% csrf_token %}
+    <!--{{ form.as_p }}-->
+    <input type="text" name="title" placeholder="your title" />
+    <input type='submit' value="Save" />
+</form>
+{% endblock %}
+```
+- views.py
+```python
+def product_create_view(request):
+    #print(request.GET)
+    #print(request.POST)
+    if request.method == "POST":
+        my_new_title = request.POST.get('title')
+        print(my_new_title)
+        # Product.objects.create(title=my_new_title)
+    context = {}
+    return render(request, "products/product_create.html", context)
+```
+
+
+
+
+
+
+
