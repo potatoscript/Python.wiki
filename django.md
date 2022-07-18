@@ -284,8 +284,8 @@ urlpatterns = [
 {% endblock %}
 ```
 
-[home](#home)
 #### Form-Create
+[home](#home)
 - views.py in products
 ```python
 from django.shortcuts import render
@@ -361,8 +361,8 @@ urlpatterns = [
 ]
 ```
 
-[home](#home)
 #### Raw-HTML-Form
+[home](#home)
 - product_create.html
 ```python
 {% extends "base.html" %}
