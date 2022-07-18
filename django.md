@@ -22,6 +22,7 @@ https://www.codingforentrepreneurs.com/guides/install-python-on-windows/
 | ■ [Admin](#Admin)| register your app model in the admin.py|
 | ■ [Python Shell](#Python-Shell)| Use python shell to register product|
 | ■ [Templates](#Templates)|`{% block content%}{% endblock %}` |
+| ■ [DataBase](#DataBase)|  |
 
 [home](#home)
 ### Installing
@@ -217,7 +218,7 @@ TEMPLATES = [
     },
 ]
 ```
-- Create a `base.html`
+- Create a `base.html` as Templates inheritance
 ```python
 ...
     <body>
@@ -249,8 +250,38 @@ urlpatterns = [
     path('admin/', admin.site.urls),
 ]
 ```
+- Next we can include other template into our current template by using `{% include 'navbar.html' %}`
+```python
+    <body>
+        {% include 'navbar.html' %}
+        {% block content %}
+        share content
+        {% endblock%}
+        <p style="color:blue;font-size:12px">copyright by LIM 2022</p>
+    </body>
+```
+- for loop in the template tag
+```python
+{% extends 'base.html' %}
 
-
+{% block content %}
+<h1>This is Contact</h1>
+<p>
+    {{ my_text }}, my number is {{ my_number }}
+</p>
+<ul>
+    {% for item in my_list %}
+      {% if item == 321 %}
+        <li>{{ forloop.counter }} - {{ item|add:1000 }}</li>
+      {% elif item == "abc" %}
+        <li>This is not a network</li>
+      {% else %}
+        <li>{{ forloop.counter }} - {{ item }}</li>
+      {% endif %}
+    {% endfor %}
+</ul>
+{% endblock %}
+```
 
 
 
