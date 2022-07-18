@@ -22,7 +22,7 @@ https://www.codingforentrepreneurs.com/guides/install-python-on-windows/
 | ■ [Admin](#Admin)| register your app model in the admin.py|
 | ■ [Python Shell](#Python-Shell)| Use python shell to register product|
 | ■ [Templates](#Templates)|`{% block content%}{% endblock %}` https://docs.djangoproject.com/en/4.0/ref/templates/builtins/|
-| ■ [Database](#Database)| `Product.objects.get(id=1)` |
+| ■ [Form Create](#Form-Create)| `Product.objects.get(id=1)` Create DB data |
 
 [home](#home)
 ### Installing
@@ -284,7 +284,7 @@ urlpatterns = [
 ```
 
 [home](#home)
-#### Database
+#### Form-Create
 - views.py in products
 ```python
 from django.shortcuts import render
@@ -301,8 +301,61 @@ def product_detail_view(request):
     }
     return render(request, "product/detail.html", context)
 ```
-- How Django Templates Load with Apps
+- Form Create DB Step 1: create `form.py`
+```python
+from django import forms
+
+from .models import Product
+
+class ProductForm(forms.ModelForm):
+    class Meta:
+        model = Product
+        fields = [
+            'title',
+            'description',
+            'price'
+        ]
+```
+- Form Create DB Step 2: create view by adding the following in the views.py
+```python
+from django.shortcuts import render
+
+from .forms import ProductForm
+
+from .models import Product
 
 
+def product_create_view(request):
+    form = ProductForm(request.POST or None)
+    if form.is_valid():
+        form.save()
+        form = ProductForm() # this is to clear the input fields value after save
+    context = {
+        'form': form
+    }
+    return render(request, "products/product_create.html", context)
+```
+- Form Create DB Step 3: create `product_create.html` inside the in app templates 
+```python
+{% extends "base.html" %}
 
+{% block content %}
+<form method="POST"> {% csrf_token %} # the csrf_token was for security of POST
+    {{ form.as_p }}
+    <input type='submit' value="Save" />
+</form>
+{% endblock %}
+```
+- Form Create DB Step 4: add to `urls.py` 
+```python
+from products.views import product_detail_view, product_create_view
 
+urlpatterns = [
+    path('', home_view, name='home_view'),
+    path('contact/', contact_view),
+    path('about/', about_view),
+    path('create/', product_create_view),
+    path('product/', product_detail_view),
+    path('admin/', admin.site.urls),
+]
+```
