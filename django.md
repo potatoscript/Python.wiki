@@ -21,8 +21,8 @@ https://www.codingforentrepreneurs.com/guides/install-python-on-windows/
 | ■ [Migrations](#Migrations)| you can reset the database by deleting all the files in the migration and the |
 | ■ [Admin](#Admin)| register your app model in the admin.py|
 | ■ [Python Shell](#Python-Shell)| Use python shell to register product|
-| ■ [Templates](#Templates)|`{% block content%}{% endblock %}` |
-| ■ [DataBase](#DataBase)|  |
+| ■ [Templates](#Templates)|`{% block content%}{% endblock %}` https://docs.djangoproject.com/en/4.0/ref/templates/builtins/|
+| ■ [Database](#Database)| `Product.objects.get(id=1)` |
 
 [home](#home)
 ### Installing
@@ -283,7 +283,25 @@ urlpatterns = [
 {% endblock %}
 ```
 
+[home](#home)
+#### Database
+- views.py in products
+```python
+from django.shortcuts import render
+from .models import Product
 
+def product_detail_view(request):
+    obj = Product.objects.get(id=1)
+    #context = {
+    #    "title": obj.title,
+    #    "description": obj.description
+    #}
+    context = {
+        'obj': obj
+    }
+    return render(request, "product/detail.html", context)
+```
+- How Django Templates Load with Apps
 
 
 
