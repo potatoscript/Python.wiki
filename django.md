@@ -24,6 +24,12 @@ https://www.codingforentrepreneurs.com/guides/install-python-on-windows/
 | ■ [Templates](#Templates)|`{% block content%}{% endblock %}` https://docs.djangoproject.com/en/4.0/ref/templates/builtins/|
 | ■ [Form Create](#Form-Create)| `Product.objects.get(id=1)` Create DB data |
 | ■ [Raw HTML Form](#Raw-HTML-Form)| create your own input field without `{{ form.as_p }}`  |
+| ■ [Better way to insert data](#Better-Create)| create a better insert data form |
+| ■ [Form Widgets](#Form-Widgets)|  |
+| ■ [Form Validation](#Form-Validation)|  |
+| ■ [Class Based Views](#Class-Based-Views)| ListView  |
+| ■ [Connect with PostgreSQL](#Connect-PostgreSQL)| `pip install psycopg2`  |
+
 
 [home](#home)
 ### Installing
@@ -388,7 +394,143 @@ def product_create_view(request):
     return render(request, "products/product_create.html", context)
 ```
 
+#### Better-Create
+[home](#home)
+- views.py
+```python
+def product_create_view(request):
+    form = RawProductForm() # to initial the form look like 
+    if request.method == "POST":
+        form = RawProductForm(request.POST) # use request.POST to do some action
+        if form.is_valid():
+            #now the data is good
+            #print(form.cleaned_data) #cleaned_data is the data come from the form after you submit it
+            Product.objects.create(**form.cleaned_data) #we need to use ** to pass the data as argument
+            form = RawProductForm()
+        else:
+            print(form.errors)
+    context = {
+        "form" : form
+    }
+    return render(request, "products/product_create.html", context)
+```
+- product_create.html
+```python
+{% extends "base.html" %}
 
+{% block content %}
+<form action='.' method="POST"> {% csrf_token %}
+    <!--{{ form.as_p }}-->
+    <!--<input type="text" name="title" placeholder="your title" />-->
+    {{ form.as_p }} <!--you can change the display style to as_ul or as_p or ...-->
+    <input type='submit' value="Save" />
+</form>
+{% endblock %}
+```
+#### Form-Widgets
+[home](#home)
+- use the form widget you can overwrite the thing in the form 
+```python
+class RawProductForm(forms.Form):
+    title       = forms.CharField(label='', widget=forms.TextInput(attrs={"placeholder":"my title"}))
+    description = forms.CharField(
+                        required=False, 
+                        widget=forms.Textarea(
+                            attrs={
+                                "class": "new-class-name two",
+                                "rows": 20,
+                                "cols": 90,
+                                "id": "my_textarea_id"
+                            }
+                        ))
+    price       = forms.DecimalField(initial=200)
+```
+
+#### Form-Validation
+[home](#home)
+```python
+class ProductForm(forms.ModelForm):
+    title       = forms.CharField(label='', widget=forms.TextInput(attrs={"placeholder":"my title"}))
+    email       = forms.EmailField()
+    description = forms.CharField(
+                        required=False, 
+                        widget=forms.Textarea(
+                            attrs={
+                                "placeholder": "Your description",
+                                "class": "new-class-name two",
+                                "rows": 20,
+                                "cols": 90,
+                                "id": "my_textarea_id"
+                            }
+                        ))
+    price       = forms.DecimalField(initial=200)
+
+    class Meta:
+        model = Product
+        fields = [
+            'title',
+            'description',
+            'price'
+        ]
+    
+    def clean_title(self, *args, **kwargs):
+        title = self.cleaned_data.get("title")
+        if not "CFE" in title:
+            raise forms.ValidationError("This is not a valid title")
+        if not "news" in title:
+            raise forms.ValidationError("This is not a valid title")    
+        else:
+            return title
+
+    def clean_email(self, *args, **kwargs):
+        email = self.cleaned_data.get("email")
+        if not email.endswith("edu"):
+            raise forms.ValidationError("This is not a valid email")  
+        else:
+            return email    
+```
+
+#### Class-Based-Views
+[home](#home)
+- views.py
+```python
+from django.shortcuts import render
+
+from django.views.generic import(
+    CreateView,
+    DetailView,
+    ListView,
+    UpdateView,
+    DeleteView
+)
+
+from .models import Article
+
+class ArticleListView(ListView):
+    template_name = 'articles/article_list.html'
+    queryset = Article.objects.all() # <blog>/<modelname>_list.html
+```
+- in app url.py
+```python
+from django.urls import path
+from .views import(
+    ArticleListView
+)
+
+app_name = 'articles'
+urlpatterns = [
+    path('', ArticleListView.as_view(), name='article-list')
+]
+```
+
+
+
+#### Connect-PostgreSQL
+[home](#home)
+1. install djangorestframework `pip install djangorestframework`
+2. install psycopg2 `pip install psycopg2`
+```python
+```
 
 
 
