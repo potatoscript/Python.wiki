@@ -26,7 +26,8 @@
 | [Pypi and Pip](https://github.com/potatoscript/python/wiki/Pypi-Pip)| https://pypi.org `show you how to install package from here` |
 | [Excel](https://github.com/potatoscript/python/wiki/Excel)| Handling excel file |
 | [Machine Learning](https://github.com/potatoscript/python/wiki/Machine-Learning)| `self-driving car` `Robotics` `Language Processing` |
-| [django](https://github.com/potatoscript/python/wiki/django)| framework to build`web application` |
+| [django](https://github.com/potatoscript/python/wiki/django)| framework to build`web application` `pip install django` |
+| [django + PostgreSQL + Vue.js](https://github.com/potatoscript/python/wiki/django-postgresql-vuejs)|  |
 | [Example](https://github.com/potatoscript/python/wiki/Example)| Project Example|
 
 
