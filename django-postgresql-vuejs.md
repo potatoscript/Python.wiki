@@ -8,8 +8,9 @@
 | ■ Create app| `python manage.py startapp appName `||
 | ■ [Register the app in settings.py](#Register-App)| ||
 | ■ Run the project| `python manage.py runserver`||
-| ■ [Setup database in settings.py](#Setup-Database)| ||
 | ■ [Create Model](#Models)| ||
+| ■ Install database adpter| `pip install psycopg2`|to enable connection with postgresql, next goto pgadmin to create a database |
+| ■ [Setup database in settings.py](#Setup-Database)| ||
 | ■ [Create App URL](#Create-App-URL)| The url() function in Django has been deprecated, upgrade to Django-4.0 or further, and thus should make use of [re_path(…) [Django-doc]](https://docs.djangoproject.com/en/3.1/ref/urls/#re-path) instead.||
 
 ### Register App
@@ -27,20 +28,22 @@ INSTALLED_APPS = [
     'EmployeeApp.apps.EmployeeappConfig'
 ]
 ```
-
-### Setup Database
-[home](#home)
+we need to add the `corsheaders.middleware.CorsMiddleware` in the MIDDLEWARE as well
 ```python
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'django',
-        'USER': 'postgres',
-        'PASSWORD': 'potato',
-        'HOST': 'localhost',
-        'PORT': '5432'
-    }
-}
+MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+]
+```
+we also need to add the following line as well
+```python
+CORS_ORIGIN_ALLOW_ALL = True # allow all the domain and it is not recommended in the production
 ```
 
 ### Models
@@ -58,6 +61,21 @@ class Employees(models.Model):
     Department = models.CharField(max_length=500)
     DateOfJoining = models.DateField()
     PhotoFileName = models.CharField(max_length=500)
+```
+
+### Setup Database
+[home](#home)
+```python
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'django',
+        'USER': 'postgres',
+        'PASSWORD': 'potato',
+        'HOST': 'localhost',
+        'PORT': '5432'
+    }
+}
 ```
 
 ### Create-App-url
