@@ -11,8 +11,8 @@
 | ■ [Create Model](#Models)| ||
 | ■ Install database adpter| `pip install psycopg2`|to enable connection with postgresql, next goto pgadmin to create a database |
 | ■ [Setup database in settings.py](#Setup-Database)| ||
-| ■ Create table by migration| `python manage.py makemigrations EmployeeApp` `python manage.py migrate EmployeeApp`|makemigration for our App and migrate to create the table in the database |
-| ■ [Create Serializers](#Serializers)| ||
+| ■ Create table by migration| `python manage.py makemigrations EmployeeApp` `python manage.py migrate EmployeeApp`|makemigration for our App and migrate to create the table in the database |\
+| ■ [Create Serializers](#Serializers)| serializers help to convert the complex type of model instances into native of python data type that can be easily render by python into json or xml data type ||
 | ■ [Create App URL](#Create-App-URL)| The url() function in Django has been deprecated, upgrade to Django-4.0 or further, and thus should make use of [re_path(…) [Django-doc]](https://docs.djangoproject.com/en/3.1/ref/urls/#re-path) instead.||
 
 ### Register App
@@ -78,6 +78,22 @@ DATABASES = {
         'PORT': '5432'
     }
 }
+```
+### Serializers
+[home](#home)
+```python
+from rest_framework import serializers
+from EmployeeApp.models import Departments,Employees
+
+class DepartmentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=Departments
+        fields=('DepartmentId','DepartmentName')
+
+class EmployeeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=Employees
+        fields=('EmployeeId','EmployeeName','Department','DateOfJoining','PhotoFileName')
 ```
 
 ### Create-App-url
