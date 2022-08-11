@@ -1,19 +1,20 @@
 ### home
 ||||
 |---|---|---|
-| 1 [Installing django| `pip install django==2.1.5`||
-| 2 Install django Rest FrameWork| `pip install djangorestframework`|to create rest api|
-| 3 to disable the django domain security issue| `pip install django-cors-headers`|by default django block the request from other domain |
-| 4 Create a project| `django-admin startproject projectName`|at the project folder address bar type `cmd`|
-| 5 Create app| `python manage.py startapp appName `||
-| 6 [Register the app in settings.py](#Register-App)| ||
-| 7 Run the project| `python manage.py runserver`||
-| 8 [Create Model](#Models)| ||
-| 9 Install database adpter| `pip install psycopg2`|to enable connection with postgresql, next goto pgadmin to create a database |
-| 10 [Setup database in settings.py](#Setup-Database)| ||
-| 11 Create table by migration| `python manage.py makemigrations EmployeeApp` `python manage.py migrate EmployeeApp`|makemigration for our App and migrate to create the table in the database |\
-| 12 [Create Serializers](#Serializers)| serializers help to convert the complex type of model instances into native of python data type that can be easily render by python into json or xml data type ||
-| 13 [Create App URL](#Create-App-URL)| The url() function in Django has been deprecated, upgrade to Django-4.0 or further, and thus should make use of [re_path(…) [Django-doc]](https://docs.djangoproject.com/en/3.1/ref/urls/#re-path) instead.||
+| 1. [Installing django| `pip install django==2.1.5`||
+| 2. Install django Rest FrameWork| `pip install djangorestframework`|to create rest api|
+| 3. to disable the django domain security issue| `pip install django-cors-headers`|by default django block the request from other domain |
+| 4. Create a project| `django-admin startproject projectName`|at the project folder address bar type `cmd`|
+| 5. Create app| `python manage.py startapp appName `||
+| 6. [Register the app in settings.py](#Register-App)| ||
+| 7. Run the project| `python manage.py runserver`||
+| 8. [Create Model](#Models)| ||
+| 9. Install database adpter| `pip install psycopg2`|to enable connection with postgresql, next goto pgadmin to create a database |
+| 10. [Setup database in settings.py](#Setup-Database)| ||
+| 11. Create table by migration| `python manage.py makemigrations EmployeeApp` `python manage.py migrate EmployeeApp`|makemigration for our App and migrate to create the table in the database |\
+| 12. [Create Serializers](#Serializers)| serializers help to convert the complex type of model instances into native of python data type that can be easily render by python into json or xml data type ||
+| 13. [Create Views](#Views)| ||
+| 14. [Create App URL](#Create-App-URL)| The url() function in Django has been deprecated, upgrade to Django-4.0 or further, and thus should make use of [re_path(…) [Django-doc]](https://docs.djangoproject.com/en/3.1/ref/urls/#re-path) instead.||
 
 ### Register App
 [home](#home)
@@ -94,6 +95,45 @@ class EmployeeSerializer(serializers.ModelSerializer):
     class Meta:
         model=Employees
         fields=('EmployeeId','EmployeeName','Department','DateOfJoining','PhotoFileName')
+```
+
+### Views
+[home](#home)
+```python
+from django.shortcuts import render
+from django.views.decorators.csrf import  csrf_exempt
+from rest_framework.parsers import JSONParser
+from django.http.response import JsonResponse
+
+from EmployeeApp.models import Departments,Employees
+from EmployeeApp.serializers import DepartmentSerializer,EmployeeSerializer
+
+@csrf_exempt
+def departmentApi(request,id=0):
+    if request.method=='GET':
+        departments = Departments.objects.all()
+        departments_serializer=DepartmentSerializer(departments,many=True)
+        return JsonResponse(departments_serializer.data,safe=False)
+    elif request.method=='POST':
+        department_data=JSONParser().parse(request)
+        departments_serializer=DepartmentSerializer(data=department_data)
+        if departments_serializer.is_valid():
+            departments_serializer.save()
+            return JsonResponse("Added Successfully",safe=False)
+        return JsonResponse('Failed to Add',safe=False)
+    elif request.method=='PUT':
+        department_data=JSONParser().parse(request)
+        department=Departments.objects.get(DepartmentId=department_data['DepartmentId'])
+        departments_serializer=DepartmentSerializer(department,data=department_data)
+        if departments_serializer.is_valid():
+            departments_serializer.save()
+            return JsonResponse("Update Successfully",safe=False)
+        return JsonResponse("Failed to Update")
+    elif request.method=='DELETE':
+        department=Departments.objects.get(DepartmentId=id)
+        department.delete()
+        return JsonResponse("Deleted Successfully",safe=False)
+       
 ```
 
 ### Create-App-url
