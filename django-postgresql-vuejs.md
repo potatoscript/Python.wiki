@@ -1,19 +1,19 @@
 ### home
 ||||
 |---|---|---|
-| ■ [Installing django| `pip install django==2.1.5`||
-| ■ Install django Rest FrameWork| `pip install djangorestframework`|to create rest api|
-| ■ to disable the django domain security issue| `pip install django-cors-headers`|by default django block the request from other domain |
-| ■ Create a project| `django-admin startproject projectName`|at the project folder address bar type `cmd`|
-| ■ Create app| `python manage.py startapp appName `||
-| ■ [Register the app in settings.py](#Register-App)| ||
-| ■ Run the project| `python manage.py runserver`||
-| ■ [Create Model](#Models)| ||
-| ■ Install database adpter| `pip install psycopg2`|to enable connection with postgresql, next goto pgadmin to create a database |
-| ■ [Setup database in settings.py](#Setup-Database)| ||
-| ■ Create table by migration| `python manage.py makemigrations EmployeeApp` `python manage.py migrate EmployeeApp`|makemigration for our App and migrate to create the table in the database |\
-| ■ [Create Serializers](#Serializers)| serializers help to convert the complex type of model instances into native of python data type that can be easily render by python into json or xml data type ||
-| ■ [Create App URL](#Create-App-URL)| The url() function in Django has been deprecated, upgrade to Django-4.0 or further, and thus should make use of [re_path(…) [Django-doc]](https://docs.djangoproject.com/en/3.1/ref/urls/#re-path) instead.||
+| 1 [Installing django| `pip install django==2.1.5`||
+| 2 Install django Rest FrameWork| `pip install djangorestframework`|to create rest api|
+| 3 to disable the django domain security issue| `pip install django-cors-headers`|by default django block the request from other domain |
+| 4 Create a project| `django-admin startproject projectName`|at the project folder address bar type `cmd`|
+| 5 Create app| `python manage.py startapp appName `||
+| 6 [Register the app in settings.py](#Register-App)| ||
+| 7 Run the project| `python manage.py runserver`||
+| 8 [Create Model](#Models)| ||
+| 9 Install database adpter| `pip install psycopg2`|to enable connection with postgresql, next goto pgadmin to create a database |
+| 10 [Setup database in settings.py](#Setup-Database)| ||
+| 11 Create table by migration| `python manage.py makemigrations EmployeeApp` `python manage.py migrate EmployeeApp`|makemigration for our App and migrate to create the table in the database |\
+| 12 [Create Serializers](#Serializers)| serializers help to convert the complex type of model instances into native of python data type that can be easily render by python into json or xml data type ||
+| 13 [Create App URL](#Create-App-URL)| The url() function in Django has been deprecated, upgrade to Django-4.0 or further, and thus should make use of [re_path(…) [Django-doc]](https://docs.djangoproject.com/en/3.1/ref/urls/#re-path) instead.||
 
 ### Register App
 [home](#home)
