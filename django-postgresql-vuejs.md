@@ -6,11 +6,62 @@
 | ■ to disable the django domain security issue| `pip install django-cors-headers`|by default django block the request from other domain |
 | ■ Create a project| `django-admin startproject projectName`|at the project folder address bar type `cmd`|
 | ■ Create app| `python manage.py startapp appName `||
+| ■ [Register the app in settings.py](#Register-App)| ||
 | ■ Run the project| `python manage.py runserver`||
-| ■ [Create App URL](#Create-App-URL)| The url() function in Django has been deprecated, upgrade to Django-4.0 or further, and thus should make use of [re_path(…) [Django-doc]](https://docs.djangoproject.com/en/3.1/ref/urls/#re-path) instead.|
+| ■ [Setup database in settings.py](#Setup-Database)| ||
+| ■ [Create Model](#Models)| ||
+| ■ [Create App URL](#Create-App-URL)| The url() function in Django has been deprecated, upgrade to Django-4.0 or further, and thus should make use of [re_path(…) [Django-doc]](https://docs.djangoproject.com/en/3.1/ref/urls/#re-path) instead.||
 
+### Register App
 [home](#home)
+```python
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'rest_framework',
+    'corsheaders',
+    'EmployeeApp.apps.EmployeeappConfig'
+]
+```
+
+### Setup Database
+[home](#home)
+```python
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'django',
+        'USER': 'postgres',
+        'PASSWORD': 'potato',
+        'HOST': 'localhost',
+        'PORT': '5432'
+    }
+}
+```
+
+### Models
+[home](#home)
+```python
+from django.db import models
+
+class Departments(models.Model):
+    DepartmentId = models.AutoField(primary_key=True)
+    DepartmentName = models.CharField(max_length=500)
+
+class Employees(models.Model):
+    EmployeeId = models.AutoField(primary_key=True)
+    EmployeeName = models.CharField(max_length=500)
+    Department = models.CharField(max_length=500)
+    DateOfJoining = models.DateField()
+    PhotoFileName = models.CharField(max_length=500)
+```
+
 ### Create-App-url
+[home](#home)
 ```python
 from django.urls import include, re_path
 from EmployeeApp import views
