@@ -15,6 +15,7 @@
 | 12. [Create Serializers](#Serializers)| serializers help to convert the complex type of model instances into native of python data type that can be easily render by python into json or xml data type ||
 | 13. [Create Views](#Views)| ||
 | 14. [Create App URL](#Create-App-URL)| The url() function in Django has been deprecated, upgrade to Django-4.0 or further, and thus should make use of [re_path(…) [Django-doc]](https://docs.djangoproject.com/en/3.1/ref/urls/#re-path) instead.||
+| 15. [Create Media Folder and use it](#Media-Folder)| ||
 
 ### Register App
 [home](#home)
@@ -148,3 +149,21 @@ urlpatterns=[
     re_path(r'^department/([0-9]+)$', views.departmentApi)
 ]
 ```
+
+### Media Folder
+[home](#home)
+- Create a folder named `Photos`
+- to use the folder need to do some setting in the `settings.py`
+```python
+from pathlib import Path
+import os
+
+BASE_DIR=Path(__file__).resolve(strict=True).parent.parent
+MEDIA_URL = '/Photos'
+MEDIA_ROOT=os.path.join(BASE_DIR,"Photos")
+```
+
+
+
+
+
