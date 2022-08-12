@@ -15,7 +15,7 @@
 | 12. [Create Serializers](#Serializers)| serializers help to convert the complex type of model instances into native of python data type that can be easily render by python into json or xml data type ||
 | 13. [Create Views](#Views)| ||
 | 14. [Create App URL](#Create-App-URL)| The url() function in Django has been deprecated, upgrade to Django-4.0 or further, and thus should make use of [re_path(…) [Django-doc]](https://docs.djangoproject.com/en/3.1/ref/urls/#re-path) instead.||
-| 15. [Create Media Folder and use it](#Media-Folder)| ||
+| 15. [Use Media](#Media-Folder)| Create Media Folder and use it ||
 
 ### Register App
 [home](#home)
@@ -162,6 +162,35 @@ BASE_DIR=Path(__file__).resolve(strict=True).parent.parent
 MEDIA_URL = '/Photos'
 MEDIA_ROOT=os.path.join(BASE_DIR,"Photos")
 ```
+- create API for it in the views.py
+```python
+from django.core.files.storage import default_storage
+
+@csrf_exempt
+def SaveFile(request):
+    file=request.Files['file']
+    file_name=default_storage.save(file.name,file)
+    return JsonResponse(file_name,safe=False)
+```
+- Next add a url
+```python
+from django.conf.urls.static import static
+from django.conf import settings
+
+urlpatterns=[
+    re_path(r'^department$', views.departmentApi),
+    re_path(r'^department/([0-9]+)$', views.departmentApi),
+
+    re_path(r'^employee$', views.employeeApi),
+    re_path(r'^employee/([0-9]+)$', views.employeeApi),
+
+    re_path(r'^/employee/SaveFile',views.SaveFile)
+]+static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)
+```
+
+
+
+
 
 
 
