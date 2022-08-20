@@ -16,6 +16,7 @@
 | 13. [Create Views](#Views)| ||
 | 14. [Create App URL](#Create-App-URL)| The url() function in Django has been deprecated, upgrade to Django-4.0 or further, and thus should make use of [re_path(…) [Django-doc]](https://docs.djangoproject.com/en/3.1/ref/urls/#re-path) instead.||
 | 15. [Use Media](#Media-Folder)| Create Media Folder and use it ||
+| 16. [Front End](#Front-End)| Create Front End to communicate with Django Back End API ||
 
 ### Register App
 [home](#home)
@@ -187,6 +188,164 @@ urlpatterns=[
     re_path(r'^employee/savefile',views.SaveFile)
 ]+static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)
 ```
+### Front End
+[home](#home)
+- App.vue
+```vue.js
+<template>
+  <div>
+    <h3 class="d-flex justify-content-center">Vue JS Front End</h3>
+    <nav class="navbar navbar-expand-sm bg-light navbar-dark">
+      <ul class="navbar-nav">
+        <li class="nav-item m-1">
+          <router-link class="btn btn-light btn-outline-primary" to="/"
+            >Home</router-link
+          >
+        </li>
+        <li class="nav-item m-1">
+          <router-link
+            class="btn btn-light btn-outline-primary"
+            :to="{ name: 'employee' }"
+            >Employee</router-link
+          >
+        </li>
+        <li class="nav-item m-1">
+          <router-link
+            class="btn btn-light btn-outline-primary"
+            :to="{ name: 'department' }"
+            >Department</router-link
+          >
+        </li>
+      </ul>
+    </nav>
+    <router-view />
+  </div>
+</template>
+<style>
+#nav {
+  padding: 30px;
+}
+#nav a {
+  font-weight: bold;
+  color: #2c3e50;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 4px;
+}
+#nav a.router-link-exact-active {
+  color: white;
+  background: crimson;
+}
+</style>
+```
+- main.js
+```javascript
+import { createApp } from "vue";
+import App from "./App.vue";
+import router from "./router";
+import "bootstrap";
+import "bootstrap/dist/css/bootstrap.min.css";
+createApp(App).use(router).mount("#app");
+```
+- router/index.js
+```javascript
+import { createRouter, createWebHistory } from 'vue-router'
+import HomeView from '../views/HomeView.vue'
+const routes = [
+  {
+    path: '/',
+    name: 'home',
+    component: HomeView
+  },
+  {
+    path: '/department',
+    name: 'department',
+    // route level code-splitting
+    // this generates a separate chunk (about.[hash].js) for this route
+    // which is lazy-loaded when the route is visited.
+    component: () => import('../views/DepartmentView.vue')
+  },
+  {
+    path: '/employee',
+    name: 'employee',
+    component: () => import('../views/EmployeeView.vue')
+  }
+]
+
+const router = createRouter({
+  history: createWebHistory(process.env.BASE_URL),
+  routes
+})
+export default router
+```
+- assets/js/variables.js
+```javascript
+const variables = {
+    API_URL: "http://127.0.0.1:8000/",
+    PHOTO_URL: "http://localhost:8000/Photos/",
+  }; 
+  export default variables;
+```
+- views/DepartmentView.vue
+```vue.js
+<template>
+  <div>
+    <div class="about">
+      <h1>This is an Department page</h1>
+    </div>
+    <table class="table table-striped">
+      <tr>
+        <th>DepartmentId</th>
+        <th>DepartmentName</th>
+        <th>Options</th>
+      </tr>
+      <tr v-for="dep in departments" :key="dep.DepartmentId">
+        <td>{{ dep.DepartmentId }}</td>
+        <td>{{ dep.DepartmentName }}</td>
+        <td>
+          <button type="button" class="btn btn-light mr-1">Edit</button>
+        </td>
+      </tr>
+    </table>
+  </div>
+</template>
+<script>
+import variables from "../assets/js/variables.js";
+import axios from "axios";
+export default {
+  setup() {},
+  data() {
+    return {
+      departments: [],
+    };
+  },
+  methods: {
+    refreshData() {
+      axios.get(variables.API_URL + "department").then((response) => {
+        this.departments = response.data;
+      });
+    },
+  },
+  mounted: function () {
+    this.refreshData();
+  },
+};
+</script>
+```
+- EmployeeView.vue
+```vue.js
+<template>
+  <div class="about">
+    <h1>This is an Employee page</h1>
+  </div>
+</template>
+
+```
+
+
+
+
+
 
 
 
