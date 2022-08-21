@@ -301,9 +301,86 @@ export default {
   },
 };
 </script>
-
 ```
+- refer the viewpage inside our main page called `App.vue` with router link
+```vue.js
+<template>
+  <div>
+    <h3 class="d-flex justify-content-center">Vue JS Front End</h3>
+    <nav class="navbar navbar-expand-sm bg-light navbar-dark">
+      <ul class="navbar-nav">
+        <li class="nav-item m-1">
+          <router-link class="btn btn-light btn-outline-primary" to="/"
+            >Home</router-link
+          >
+        </li>
+        <li class="nav-item m-1">
+          <router-link
+            class="btn btn-light btn-outline-primary"
+            :to="{ name: 'employee' }"
+            >Employee</router-link
+          >
+        </li>
+        <li class="nav-item m-1">
+          <router-link
+            class="btn btn-light btn-outline-primary"
+            :to="{ name: 'department' }"
+            >Department</router-link
+          >
+        </li>
+      </ul>
+    </nav>
+    <router-view />
+  </div>
+</template>
+<style>
+#nav {
+  padding: 30px;
+}
+#nav a {
+  font-weight: bold;
+  color: #2c3e50;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 4px;
+}
+#nav a.router-link-exact-active {
+  color: white;
+  background: crimson;
+}
+</style>
+```
+- create the router link in `router/index.js`
+```vue.js
+import { createRouter, createWebHistory } from 'vue-router'
+import HomeView from '../views/HomeView.vue'
+const routes = [
+  {
+    path: '/',
+    name: 'home',
+    component: HomeView
+  },
+  {
+    path: '/department',
+    name: 'department',
+    // route level code-splitting
+    // this generates a separate chunk (about.[hash].js) for this route
+    // which is lazy-loaded when the route is visited.
+    component: () => import('../views/DepartmentView.vue')
+  },
+  {
+    path: '/employee',
+    name: 'employee',
+    component: () => import('../views/EmployeeView.vue')
+  }
+]
 
+const router = createRouter({
+  history: createWebHistory(process.env.BASE_URL),
+  routes
+})
+export default router
+```
 
 
 
