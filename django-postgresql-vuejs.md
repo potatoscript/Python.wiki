@@ -16,6 +16,7 @@
 | 13. [Create Views](#Views)| ||
 | 14. [Create App URL](#Create-App-URL)| The url() function in Django has been deprecated, upgrade to Django-4.0 or further, and thus should make use of [re_path(…) [Django-doc]](https://docs.djangoproject.com/en/3.1/ref/urls/#re-path) instead.||
 | 15. [Use Media](#Media-Folder)| Create Media Folder and use it ||
+| 16. [Create UI Front End](#Create-UI)| Front End Interface to make request to Back End Django ||
 
 ### Register App
 [home](#home)
@@ -187,6 +188,30 @@ urlpatterns=[
     re_path(r'^employee/savefile',views.SaveFile)
 ]+static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)
 ```
+### Create UI
+[home](#home)
+- Install vue cli `npm install -g @vue/cli`
+- Install axios `npm i axios --global `
+- Install boostrap `npm i bootstrap`
+- Create project `vue create ui` ui is the project name
+- `npm install` NPM is used to manage dependencies for packages. If you were to unpack a framework and use it outside NPM, you would have to do this every time you want to update the framework. 
+- npm run serve
+- import the boostrap in the `main.js`
+```vue.js
+import { createApp } from "vue";
+import App from "./App.vue";
+import router from "./router";
+import "bootstrap";
+import "bootstrap/dist/css/bootstrap.min.css";
+createApp(App).use(router).mount("#app");
+```
+
+
+
+
+
+
+
 
 
 
