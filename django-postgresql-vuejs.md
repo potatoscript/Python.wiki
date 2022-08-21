@@ -205,8 +205,104 @@ import "bootstrap";
 import "bootstrap/dist/css/bootstrap.min.css";
 createApp(App).use(router).mount("#app");
 ```
+- Set the API URL in the assets/js/variables.js
+```vue.js
+const variables = {
+    API_URL: "http://127.0.0.1:8000/",
+    PHOTO_URL: "http://localhost:8000/Photos/",
+  }; 
+  export default variables;
+```
+- create a view page called `DepartmentView.vue`
+```vue.js
+<template>
+  <div>
+    <div class="about">
+      <h1>This is an Department page</h1>
+    </div>
+    <button
+      type="button"
+      class="btn btn-primary m-2 fload-end"
+      data-bs-toggle="modal"
+      data-bs-target="#exampleModal"
+      @click="addClick()"
+    >
+      Add Department
+    </button>
+    <table class="table table-striped">
+      <tr>
+        <th>DepartmentId</th>
+        <th>DepartmentName</th>
+        <th>Options</th>
+      </tr>
+      <tr v-for="dep in departments" :key="dep.DepartmentId">
+        <td>{{ dep.DepartmentId }}</td>
+        <td>{{ dep.DepartmentName }}</td>
+        <td>
+          <button type="button" class="btn btn-light mr-1">Edit</button>
+        </td>
+      </tr>
+    </table>
+    <div
+      class="modal fade"
+      id="exampleModal"
+      tabindex="-1"
+      aria-labelledby="exampleModalLable"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">{{ modalTitle }}</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              arial-label="Close"
+            ></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+import variables from "../assets/js/variables.js";
+import axios from "axios";
+export default {
+  setup() {},
+  data() {
+    return {
+      departments: [],
+      modalTitle: "",
+      DepartmentName: "",
+      DepartmentId: 0,
+    };
+  },
+  methods: {
+    refreshData() {
+      axios.get(variables.API_URL + "department").then((response) => {
+        this.departments = response.data;
+      });
+    },
+    addCLick() {
+      this.modelTitle = "Add Department";
+      this.DepartmentId = 0;
+      this.DepartmentName = "";
+    },
+    editClick(dep) {
+      this.modelTitle = "Edit Department";
+      this.DepartmentId = dep.DepartmentId;
+      this.DepartmentName = dep.DepartmentName;
+    },
+  },
+  mounted: function () {
+    this.refreshData();
+  },
+};
+</script>
 
-
+```
 
 
 
