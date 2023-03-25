@@ -30,6 +30,7 @@
 | [django + PostgreSQL + Vue.js](https://github.com/potatoscript/python/wiki/django-postgresql-vuejs)|  |
 | [Example](https://github.com/potatoscript/python/wiki/Example)| Project Example|
 | [Writing CSV files in Python](https://github.com/potatoscript/python/wiki/Writing-CSV)|pip install openpyxl |
+| [Create Virtual Environment](https://github.com/potatoscript/python/wiki/Create-Virtual-Environment)|source virt/Scripts/activate |
 
 
 
