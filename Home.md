@@ -29,7 +29,7 @@
 | [django](https://github.com/potatoscript/python/wiki/django)| framework to build`web application` `pip install django` |
 | [django + PostgreSQL + Vue.js](https://github.com/potatoscript/python/wiki/django-postgresql-vuejs)|  |
 | [Example](https://github.com/potatoscript/python/wiki/Example)| Project Example|
-| [Writing CSV files in Python](https://github.com/potatoscript/python/wiki/Writing-CSV)|import csv |
+| [Writing CSV files in Python](https://github.com/potatoscript/python/wiki/Writing-CSV)|pip install openpyxl |
 
 
 
