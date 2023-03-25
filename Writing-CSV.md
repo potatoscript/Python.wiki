@@ -71,4 +71,19 @@ finally:
     connection.clonse()
 
 ```
+- VarData.py
+```python
+import psycopg2
+
+database = "posgres"
+host = "localhost"
+user = "postgres"
+password = "pims"
+port = "5432"
+connection = psycopg2.connect(database=database, host=host, user=user, password=password, port=port)
+downloadFilename = "c:\MyProject\Output.csv"
+tableFields = ["Header1", "Header2", "Header3"]
+searchID = "c:\MyProject\SearchID.csv"
+uploadFileDirectory = "c:\MyProject\UploadFile\"
+```
 
