@@ -1,0 +1,5 @@
+- Create working dir `mkdir /c/excel-python`
+- Create virtual environment - cd to the working dir and type `python -m venv virt` where `virt` is the name of your virtual environment
+- To list the virtual environment type `ls`
+- To turn it on type `source virt/Scripts/activate`
+- To turn it off type `deactivate`
