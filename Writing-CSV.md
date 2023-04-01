@@ -1,3 +1,12 @@
+# home
+
+* [Convert CSV to EXCEL](#CSV-to-XLSX)
+* [Writing CSV file](#Write-CSV-File)
+* [Read CSV data](#Read-CSV)
+* [Replace string](#Replace-String)
+
+
+### Write-CSV-File
 ```python
 import csv
 # field names
@@ -86,4 +95,59 @@ tableFields = ["Header1", "Header2", "Header3"]
 searchID = "c:\MyProject\SearchID.csv"
 uploadFileDirectory = "c:\MyProject\UploadFile\"
 ```
+
+[home](#home)
+
+### CSV-to-XLSX
+```python
+import os
+import glob
+import csv
+from xlsxwriter.workbook import Workbook
+
+# Read all the csv file in the same folder
+for csvfile in glob.glob(os.path.join('.', '*.csv')):
+  workbook = Workbook(csvfile[:-4]+'.xlsx')
+  worksheet = workbook.add_worksheet()
+  with open(csvfile, 'rt', encoding='utf8') as f:
+     reader =csv.reader(f)
+     for r, row in enumerate(row):
+         worksheet.write(r, c, col)
+  workbook.close()
+```
+[home](#home)
+
+### Read-CSV
+```python
+import pandas as pd
+ df = pd.read_csv('test.csv')
+print(df.columns)
+```
+- `header=None`とすると連番が列名columnsに割り当こられる。
+```python
+df = pd.read_csv('test.csv', headder=None)
+```
+- names=('A','B','C')のように任意の値を列名として設定することもできる
+```python
+df = pd.read.csv('test.csv', names=('A','B','Bruce'))
+```
+- 指定の列を除外して読み込む
+```python
+df = pd.read.csv('test.csv', usecols=lambda x: x is not 'b')
+```
+[home](#home)
+
+### Replace String
+```python
+mport pandas as pd
+
+df=pd.read_csv('test.csv')
+# declare 2D array -> rows = [[0,0,0],[0,0,0]...[0,0,0]]
+rows = [[0]*3]*8000
+# replace empty space into comma
+new_str = str(df.values[0]).replace(" ", ",")
+```
+[home](#home)
+
+
 
