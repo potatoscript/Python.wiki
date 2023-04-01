@@ -32,6 +32,7 @@
 | [Writing CSV files in Python](https://github.com/potatoscript/python/wiki/Writing-CSV)|pip install openpyxl |
 | [Create Virtual Environment](https://github.com/potatoscript/python/wiki/Create-Virtual-Environment)|source virt/Scripts/activate |
 | [Convert CSV to XLSX](https://github.com/potatoscript/python/wiki/CSV-to-XLSX)| using xlsxwriter|
+| [Handling with Excel Data](https://github.com/potatoscript/python/wiki/Excel-Data)| Read and Write to Excel|
 
 
 
