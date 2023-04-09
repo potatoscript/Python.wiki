@@ -53,9 +53,14 @@ for f in os.listdir()
    
             # Create master table and insert the master value if not exist
             df = pd.read_csv(f)
+            # To combine the headers of a pandas DataFrame into a single string with comma separation 
             header_str = ','.join(df.columns)
-            wid = df.at[3, 'wid'] # get the value at column 'wid' and row number 3
+
+            # To read the value of a specific cell in a CSV or get the value at column 'wid' and row number 3
+            wid = df.at[3, 'wid'] 
+
             query += "CREATE TABLE IF NOT EXISTS Public.\""+masterTable+"\"(id SERIAL PRIMARY KEY, \""+Field2+"\" varchar(20), \""+masterField+"\" varchar);
+            # INSERT data based on a condition
             query += "INSERT INTO Public.\""+masterTable+"\"(\""+Field2+"\", \""+masterField+"\")"
             query += " SELECT '"+wid+"', '"+header_str+"'"
             query += " WHERE NOT EXISTS(SELECT 1 FROM Public.\""+masterTable+"\" WHERE \""+Field2+"\" = '"+wid+"');"
